@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.4](https://github.com/magenxcommerce/module-rma-graph-ql/compare/v1.1.3...v1.1.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* stop a forged address header from bypassing the guest limit ([#17](https://github.com/magenxcommerce/module-rma-graph-ql/issues/17)) ([5493167](https://github.com/magenxcommerce/module-rma-graph-ql/commit/5493167a173661305dbceb4a6fcbf79b57ccfb20))
+
 ## [1.1.3](https://github.com/magenxcommerce/module-rma-graph-ql/compare/v1.1.2...v1.1.3) (2026-11-15)
 
 
