@@ -32,8 +32,8 @@ trait GuestOrderLookupTrait
      * - a constant-time e-mail comparison, with the same error for "no such order" and
      *   "wrong e-mail", so the query cannot be used to enumerate valid order numbers.
      *
-     * Calls are rate-limited per client and per email, and refusals are logged as a
-     * count; the class needs a GuestRateLimiter as $this->guestRateLimiter.
+     * Calls are rate-limited per client, per email and per order number, and refusals
+     * are logged as a count; the class needs a GuestRateLimiter as $this->guestRateLimiter.
      *
      * @param string $orderNumber
      * @param string $email
@@ -43,7 +43,7 @@ trait GuestOrderLookupTrait
      */
     protected function findGuestOrder(string $orderNumber, string $email, ?int $storeId = null): OrderInterface
     {
-        $this->guestRateLimiter->assertAllowed('guest_proof', $email);
+        $this->guestRateLimiter->assertAllowed('guest_proof', $email, $orderNumber);
 
         $this->searchCriteriaBuilder
             ->addFilter('increment_id', $orderNumber)
