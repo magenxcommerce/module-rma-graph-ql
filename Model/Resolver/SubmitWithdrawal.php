@@ -72,7 +72,7 @@ class SubmitWithdrawal implements ResolverInterface
             throw new GraphQlInputException(__('The text can be at most %1 characters long.', self::MAX_TEXT));
         }
 
-        $this->guestRateLimiter->assertAllowed('withdrawal', $email);
+        $this->guestRateLimiter->assertAllowed('withdrawal', $email, $orderNumber);
 
         $extension = $context->getExtensionAttributes();
         $customerId = $extension?->getIsCustomer() ? (int)$context->getUserId() : null;

@@ -334,13 +334,35 @@ mutation {
 
 Someone else's return or order answers exactly like a missing one. Guest proof
 (`guestReturn`, `createGuestReturn`, `guestReturnableItems`) and `submitWithdrawal`
-are limited to 10 calls per minute per client address and per email; refusals
-are logged as counts, without the address or email. Customers can comment only
-on open returns (not rejected, canceled, resolved or refunded), at most 2000
-characters. An ineligible order is refused with the specific reason (returns
+are limited to 10 calls per minute per email, per order number and per client
+address; refusals are logged as counts, without any of the three. The client
+address is believed only when the store names its trusted proxies, as below.
+Without them a forged `X-Forwarded-For` is ignored, and the address seen may be the
+storefront's, shared by all guests, so 100 calls per minute are allowed from it.
+Customers can comment only on open returns (not rejected, canceled, resolved or
+refunded), at most 2000 characters. An ineligible order is refused with the specific reason (returns
 off, order status, return period, nothing shipped, no returnable items).
 Storage errors are logged and answered as an internal error, never with
 database text.
+
+To count each guest separately, name every proxy in front of PHP, the storefront
+server included, in the `di.xml` of a module of your project. This applies to
+everything in Magento that reads the visitor's address. Use it only when PHP can
+be reached through those proxies alone.
+
+```xml
+<type name="Magento\Framework\HTTP\PhpEnvironment\RemoteAddress">
+    <arguments>
+        <argument name="alternativeHeaders" xsi:type="array">
+            <item name="x-forwarded-for" xsi:type="string">HTTP_X_FORWARDED_FOR</item>
+        </argument>
+        <argument name="trustedProxies" xsi:type="array">
+            <!-- Every proxy in front of PHP, one plain address each; no ranges. -->
+            <item name="storefront" xsi:type="string">10.0.0.5</item>
+        </argument>
+    </arguments>
+</type>
+```
 
 ### Types
 
